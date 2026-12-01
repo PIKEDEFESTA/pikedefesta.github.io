@@ -4,7 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Festa Infantil | Pikedefesta</title>
+<title>Pegue e Monte | Pikedefesta</title>
 
 <style>
 body {
@@ -38,12 +38,15 @@ h1 {
     border-radius: 20px;
     padding: 15px;
     box-shadow: 0 5px 20px #a5488815;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
 }
 
 .tema img {
     width: 100%;
     aspect-ratio: 3 / 4;
-    object-fit: contain;
+    object-fit: cover;
     border-radius: 15px;
 }
 
@@ -66,6 +69,10 @@ button, .voltar {
     font-size: 16px;
     cursor: pointer;
     text-decoration: none;
+}
+
+.tema button {
+    margin-top: auto;
 }
 
 .voltar {
@@ -123,7 +130,7 @@ button, .voltar {
 
 <body>
 
-<h1>🎂 Festa Infantil</h1>
+<h1>🎉 Pegue e Monte</h1>
 <p class="subtitulo">Escolha o tema perfeito para sua festa!</p>
 
 <div class="catalogo">
@@ -146,6 +153,50 @@ button, .voltar {
         <p>Kit Pegue e Monte</p>
         <div class="preco">R$ 150,00</div>
         <button onclick="abrirReserva('Batizado - Anjinho', '150,00')">
+            Reservar decoração
+        </button>
+    </div>
+
+    <!-- TEMA MARIA CLARA E JP -->
+    <div class="tema">
+        <img src="mariaclara.png" alt="Maria Clara e JP">
+        <h2>Maria Clara e JP</h2>
+        <p>Kit Pegue e Monte</p>
+        <div class="preco">R$ 150,00</div>
+        <button onclick="abrirReserva('Maria Clara e JP', '150,00')">
+            Reservar decoração
+        </button>
+    </div>
+
+    <!-- TEMA SONIC -->
+    <div class="tema">
+        <img src="sonic.png" alt="Sonic">
+        <h2>Sonic</h2>
+        <p>Kit Pegue e Monte</p>
+        <div class="preco">R$ 150,00</div>
+        <button onclick="abrirReserva('Sonic', '150,00')">
+            Reservar decoração
+        </button>
+    </div>
+
+    <!-- TEMA HOT WHEELS -->
+    <div class="tema">
+        <img src="hotwheels.png" alt="Hot Wheels">
+        <h2>Hot Wheels</h2>
+        <p>Kit Pegue e Monte</p>
+        <div class="preco">R$ 150,00</div>
+        <button onclick="abrirReserva('Hot Wheels', '150,00')">
+            Reservar decoração
+        </button>
+    </div>
+
+    <!-- TEMA POOL PARTY -->
+    <div class="tema">
+        <img src="poolparty.png" alt="Pool Party">
+        <h2>Pool Party</h2>
+        <p>Kit Pegue e Monte</p>
+        <div class="preco">R$ 150,00</div>
+        <button onclick="abrirReserva('Pool Party', '150,00')">
             Reservar decoração
         </button>
     </div>
@@ -173,7 +224,7 @@ button, .voltar {
         <label for="telefone">Seu WhatsApp</label>
         <input type="tel" id="telefone"
         placeholder="(11) 99999-9999"
-        pattern="[0-9()+ .-]{10,20}" required>
+        pattern="[0-9\(\)\+ .\-]{10,20}" required>
 
         <label for="observacoes">Observações (opcional)</label>
         <textarea id="observacoes" rows="3"
