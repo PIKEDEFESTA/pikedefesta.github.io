@@ -600,11 +600,13 @@ pacotes.forEach(p => {
 
   
 botao.addEventListener("click", () => {
-if (p.nome === "Festa infantil") {
-    window.location.href = "https://pikedefesta.github.io/infantil.html?v=20261125";
-} else {
+  if (p.nome === "Festa infantil") {
+    window.location.href = "infantil.html";
+  } else if (p.nome === "Kit pegue e monte") {
+    window.location.href = "pegueemonte.html";
+  } else {
     mostrarGaleria(p);
-}   
+  }
 });
 
 
