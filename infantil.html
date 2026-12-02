@@ -22,7 +22,33 @@ h1 {
 
 .subtitulo {
     color: #75546b;
-    margin-bottom: 35px;
+    margin-bottom: 25px;
+}
+
+.informativo {
+    background: #fce4f1;
+    border: 1px solid #edc5df;
+    border-radius: 20px;
+    padding: 25px;
+    max-width: 1050px;
+    margin: 0 auto 35px;
+}
+
+.informativo h2 {
+    margin-top: 0;
+    font-size: 25px;
+}
+
+.informativo p {
+    color: #75546b;
+    line-height: 1.6;
+}
+
+.valor-destaque {
+    font-size: 32px;
+    font-weight: bold;
+    color: #a54888;
+    margin: 15px 0;
 }
 
 .catalogo {
@@ -38,6 +64,9 @@ h1 {
     border-radius: 20px;
     padding: 15px;
     box-shadow: 0 5px 20px #a5488815;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
 }
 
 .tema img {
@@ -53,10 +82,26 @@ h1 {
     color: #75546b;
 }
 
+.tema h2 {
+    margin-bottom: 5px;
+}
+
+.a-partir {
+    font-size: 15px;
+    color: #75546b;
+    margin-bottom: 0;
+}
+
 .preco {
-    font-size: 26px;
+    font-size: 28px;
     font-weight: bold;
-    margin: 15px 0;
+    margin: 8px 0 15px;
+}
+
+.detalhe-valor {
+    font-size: 13px;
+    line-height: 1.5;
+    margin-bottom: 20px;
 }
 
 button, .voltar {
@@ -68,6 +113,15 @@ button, .voltar {
     font-size: 16px;
     cursor: pointer;
     text-decoration: none;
+}
+
+button:hover, .voltar:hover {
+    background: #8d3672;
+}
+
+.tema button {
+    margin-top: auto;
+    width: 100%;
 }
 
 .voltar {
@@ -109,6 +163,10 @@ button, .voltar {
     margin-top: 20px;
 }
 
+.enviar:hover {
+    background: #176c38;
+}
+
 .aviso {
     font-size: 13px;
     color: #75546b;
@@ -116,8 +174,16 @@ button, .voltar {
 }
 
 @media (max-width: 600px) {
+    body {
+        padding: 15px;
+    }
+
     .catalogo {
         grid-template-columns: 1fr;
+    }
+
+    .informativo {
+        padding: 20px;
     }
 }
 </style>
@@ -126,15 +192,50 @@ button, .voltar {
 <body>
 
 <h1>🎂 Festa Infantil</h1>
-<p class="subtitulo">Escolha o tema perfeito para sua festa!</p>
+
+<p class="subtitulo">
+    Escolha o tema perfeito para sua festa!
+</p>
+
+<!-- AVISO SOBRE OS VALORES -->
+
+<div class="informativo">
+
+    <h2>Sua festa dos sonhos começa aqui!</h2>
+
+    <div class="valor-destaque">
+        Decorações completas a partir de R$ 650,00
+    </div>
+
+    <p>
+        Transformamos momentos especiais em celebrações
+        inesquecíveis, com decorações personalizadas
+        para cada ocasião.
+    </p>
+
+    <p>
+        Os valores podem variar conforme o tema escolhido,
+        a composição da decoração, a localização do evento,
+        o transporte e a equipe necessária para montagem
+        e desmontagem.
+    </p>
+
+    <strong>
+        Solicite seu orçamento personalizado!
+    </strong>
+
+</div>
 
 <div class="catalogo">
 
-    <!-- TEMA SUPERMAN -->
-   <!-- TEMA CARNAVAL -->
+<!-- TEMA CARNAVAL -->
+
 <div class="tema">
+
     <img src="carnaval.webp" alt="Carnaval">
+
     <h2>Carnaval</h2>
+
     <p>Decoração completa</p>
 
     <p style="color:#e91e63; font-weight:bold;">
@@ -146,88 +247,158 @@ button, .voltar {
     </p>
 
     <div class="preco">Por R$ 800,00</div>
-    <p>Valor promocional sem os balões.</p>
 
-    <button onclick="abrirReserva('Carnaval - Promoção sem balões', '800,00')">
-        Reservar decoração
+    <p class="detalhe-valor">
+        Valor promocional sem os balões.
+        Transporte e equipe de montagem e desmontagem
+        calculados conforme o local do evento.
+    </p>
+
+    <button onclick="abrirReserva('Carnaval - Promoção sem balões', 'Valor promocional: R$ 800,00')">
+        Solicitar orçamento
     </button>
+
 </div>
 
 <!-- TEMA PODEROSO CHEFINHO -->
-<div class="tema">
-    <img src="poderoso-chefinho.webp" alt="Poderoso Chefinho">
-    <h2>Poderoso Chefinho</h2>
-    <p>Decoração completa</p>
-    <div class="preco">R$ 1.200,00</div>
 
-    <button onclick="abrirReserva('Poderoso Chefinho', '1.200,00')">
-        Reservar decoração
+<div class="tema">
+
+    <img src="poderoso-chefinho.webp" alt="Poderoso Chefinho">
+
+    <h2>Poderoso Chefinho</h2>
+
+    <p>Decoração completa</p>
+
+    <div class="a-partir">A partir de</div>
+
+    <div class="preco">R$ 650,00</div>
+
+    <p class="detalhe-valor">
+        Valor final mediante orçamento personalizado.
+    </p>
+
+    <button onclick="abrirReserva('Poderoso Chefinho', 'A partir de R$ 650,00')">
+        Solicitar orçamento
     </button>
+
 </div>
 
 <!-- TEMA FRUTINHAS -->
-<div class="tema">
-    <img src="Festa de Frutas Colorida e Encantadora.webp" alt="Frutinhas">
-    <h2>Frutinhas</h2>
-    <p>Decoração completa</p>
-    <div class="preco">R$ 1.300,00</div>
 
-    <button onclick="abrirReserva('Frutinhas', '1.300,00')">
-        Reservar decoração
+<div class="tema">
+
+    <img src="Festa de Frutas Colorida e Encantadora.webp" alt="Frutinhas">
+
+    <h2>Frutinhas</h2>
+
+    <p>Decoração completa</p>
+
+    <div class="a-partir">A partir de</div>
+
+    <div class="preco">R$ 650,00</div>
+
+    <p class="detalhe-valor">
+        Valor final mediante orçamento personalizado.
+    </p>
+
+    <button onclick="abrirReserva('Frutinhas', 'A partir de R$ 650,00')">
+        Solicitar orçamento
     </button>
+
 </div>
 
 <!-- TEMA BOLOFOFOS -->
+
 <div class="tema">
+
     <img src="bolofofos.webp" alt="Bolofofos">
+
     <h2>Bolofofos</h2>
+
     <p>Decoração completa</p>
-    <div class="preco">R$ 1.200,00</div>
 
-    <button onclick="abrirReserva('Bolofofos', '1.200,00')">
-        Reservar decoração
+    <div class="a-partir">A partir de</div>
+
+    <div class="preco">R$ 650,00</div>
+
+    <p class="detalhe-valor">
+        Valor final mediante orçamento personalizado.
+    </p>
+
+    <button onclick="abrirReserva('Bolofofos', 'A partir de R$ 650,00')">
+        Solicitar orçamento
     </button>
-</div>
 
 </div>
 
-<!-- FORMULARIO DE RESERVA -->
+</div>
+
+<!-- FORMULARIO DE ORCAMENTO -->
 
 <div class="reserva" id="reserva">
 
-    <h2>🎉 Reserve sua decoração</h2>
+    <h2>🎉 Solicite seu orçamento</h2>
 
     <h3 id="temaEscolhido"></h3>
+
     <div class="preco" id="valorEscolhido"></div>
+
+    <p class="aviso">
+        Preencha as informações abaixo para receber
+        um orçamento personalizado para sua festa.
+    </p>
 
     <form onsubmit="enviarReserva(event)">
 
         <label for="nome">Nome completo</label>
+
         <input type="text" id="nome"
         placeholder="Digite seu nome" required>
 
-        <label for="data">Data da festa</label>
+        <label for="telefone">Seu WhatsApp</label>
+
+        <input type="tel" id="telefone"
+        placeholder="(11) 99999-9999" required>
+
+        <label for="data">Data do evento</label>
+
         <input type="date" id="data" required>
 
-        <label for="telefone">Seu WhatsApp</label>
-        <input type="tel" id="telefone"
-        placeholder="(11) 99999-9999"
-        pattern="[0-9()+ .-]{10,20}" required>
+        <label for="cep">CEP do local do evento</label>
 
-        <label for="observacoes">Observações (opcional)</label>
+        <input type="text" id="cep"
+        placeholder="00000-000"
+        inputmode="numeric"
+        maxlength="9"
+        pattern="[0-9]{5}-?[0-9]{3}"
+        required>
+
+        <label for="endereco">Endereço do evento</label>
+
+        <textarea id="endereco" rows="3"
+        placeholder="Rua, número, bairro e cidade"
+        required></textarea>
+
+        <label for="observacoes">
+            Informações adicionais (opcional)
+        </label>
+
         <textarea id="observacoes" rows="3"
-        placeholder="Informações adicionais sobre sua festa"></textarea>
+        placeholder="Conte um pouco sobre sua festa, horário, preferências e outros detalhes."></textarea>
 
         <button type="submit" class="enviar">
-            Solicitar reserva pelo WhatsApp
+            Enviar orçamento pelo WhatsApp
         </button>
 
         <p class="aviso">
-            A solicitação não garante a reserva.
-            Aguarde a confirmação de disponibilidade
-            pela equipe Pikedefesta.
-            Seus dados serão enviados pelo WhatsApp
-            para atendimento da solicitação.
+            O valor apresentado é uma referência inicial.
+            O orçamento final será informado pela equipe
+            Pikedefesta após a análise das informações.
+            O envio da solicitação não garante a reserva
+            da data.
+            Seus dados serão encaminhados pelo WhatsApp
+            para atendimento.
         </p>
 
     </form>
@@ -244,6 +415,7 @@ let temaSelecionado = "";
 let valorSelecionado = "";
 
 const hoje = new Date();
+
 const dataMinima =
     hoje.getFullYear() + "-" +
     String(hoje.getMonth() + 1).padStart(2, "0") + "-" +
@@ -258,49 +430,91 @@ function abrirReserva(tema, valor) {
 
     document.getElementById("temaEscolhido").textContent = tema;
 
-    document.getElementById("valorEscolhido").textContent =
-        "R$ " + valor;
+    document.getElementById("valorEscolhido").textContent = valor;
 
     document.getElementById("reserva").style.display = "block";
 
     document.getElementById("reserva").scrollIntoView({
         behavior: "smooth"
     });
+
 }
 
 function enviarReserva(event) {
 
     event.preventDefault();
 
-    const nome = document.getElementById("nome").value.trim();
-    const data = document.getElementById("data").value;
-    const telefone = document.getElementById("telefone").value.trim();
-    const observacoes = document.getElementById("observacoes").value.trim();
+    const nome =
+        document.getElementById("nome").value.trim();
 
-    if (!nome || telefone.replace(/\D/g, "").length < 10) {
+    const telefone =
+        document.getElementById("telefone").value.trim();
+
+    const data =
+        document.getElementById("data").value;
+
+    const cep =
+        document.getElementById("cep").value.trim();
+
+    const endereco =
+        document.getElementById("endereco").value.trim();
+
+    const observacoes =
+        document.getElementById("observacoes").value.trim();
+
+    const telefoneNumeros = telefone.replace(/\D/g, "");
+
+    if (!nome || telefoneNumeros.length < 10 ||
+        telefoneNumeros.length > 13) {
+
         alert("Preencha seu nome e um WhatsApp válido.");
         return;
+
     }
 
-    const dataFormatada = data.split("-").reverse().join("/");
+    if (!endereco || !temaSelecionado) {
+
+        alert("Selecione um tema e informe o endereço.");
+        return;
+
+    }
+
+    const dataFormatada =
+        data.split("-").reverse().join("/");
 
     const mensagem =
-        "Olá, Pikedefesta! Gostaria de solicitar uma reserva.\n\n" +
+
+        "Olá, Pikedefesta! Gostaria de solicitar um orçamento personalizado.\n\n" +
+
         "Tema: " + temaSelecionado + "\n" +
-        "Serviço: Kit Pegue e Monte\n" +
-        "Valor: R$ " + valorSelecionado + "\n" +
+
+        "Serviço: Decoração completa\n" +
+
+        "Valor de referência: " + valorSelecionado + "\n\n" +
+
         "Nome: " + nome + "\n" +
-        "Data da festa: " + dataFormatada + "\n" +
+
         "WhatsApp: " + telefone + "\n" +
-        "Observações: " + (observacoes || "Nenhuma") + "\n\n" +
-        "Gostaria de confirmar a disponibilidade!";
+
+        "Data do evento: " + dataFormatada + "\n" +
+
+        "CEP: " + cep + "\n" +
+
+        "Endereço: " + endereco + "\n" +
+
+        "Informações adicionais: " +
+        (observacoes || "Nenhuma") + "\n\n" +
+
+        "Gostaria de consultar a disponibilidade e receber o orçamento final, considerando transporte, montagem e desmontagem.";
 
     const numeroLoja = "5511977102685";
 
-    const link = "https://wa.me/" + numeroLoja +
+    const link =
+        "https://wa.me/" + numeroLoja +
         "?text=" + encodeURIComponent(mensagem);
 
     window.location.href = link;
+
 }
 
 </script>
