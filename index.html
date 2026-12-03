@@ -319,28 +319,83 @@ footer a {
     <a href="#orcamento">Orçamento</a>
 </nav>
 
-<div style="display:flex; align-items:center;
-    background:#fff5fa;
-    border:1px solid #a54888;
-    border-radius:30px;
-    padding:8px 15px;
-    max-width:100%;">
+<div style="position:relative;">
 
-    <span style="font-size:20px;">🔍</span>
+    <button
+        type="button"
+        id="botao-lupa"
+        aria-label="Abrir pesquisa"
+        aria-expanded="false"
+        style="background:none;
+        border:none;
+        cursor:pointer;
+        color:#a54888;
+        padding:8px;"
+        onclick="
+            const caixa = document.getElementById('caixa-pesquisa');
+            caixa.hidden = !caixa.hidden;
+            this.setAttribute('aria-expanded', !caixa.hidden);
+            if (!caixa.hidden) {
+                document.getElementById('busca-temas').focus();
+            }
+        ">
 
-    <input
-        type="search"
-        id="busca-temas"
-        placeholder="Pesquise um tema..."
-        aria-label="Pesquisar tema"
-        style="border:none;
-        outline:none;
-        background:transparent;
-        padding:8px;
-        width:180px;
-        max-width:100%;
-        color:#a54888;"
-    >
+        <svg width="27" height="27"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round">
+            <circle cx="10.5" cy="10.5" r="7"/>
+            <path d="M16 16L21 21"/>
+        </svg>
+
+    </button>
+
+    <div id="caixa-pesquisa" hidden
+        style="position:absolute;
+        right:0;
+        top:45px;
+        width:250px;
+        max-width:80vw;
+        background:white;
+        padding:12px;
+        border:1px solid #a54888;
+        border-radius:15px;
+        box-shadow:0 5px 20px #00000020;
+        z-index:9999;">
+
+        <input
+            type="search"
+            id="busca-temas"
+            placeholder="Pesquise um tema..."
+            aria-label="Pesquisar tema"
+            style="width:85%;
+            border:none;
+            outline:none;
+            padding:8px;
+            box-sizing:border-box;
+            color:#a54888;">
+
+        <button
+            type="button"
+            aria-label="Fechar pesquisa"
+            onclick="
+                const campo = document.getElementById('busca-temas');
+                campo.value = '';
+                campo.dispatchEvent(new Event('input'));
+                document.getElementById('caixa-pesquisa').hidden = true;
+                document.getElementById('botao-lupa').setAttribute('aria-expanded','false');
+            "
+            style="background:none;
+            border:none;
+            color:#a54888;
+            cursor:pointer;
+            font-size:20px;">
+            ×
+        </button>
+
+    </div>
 
 </div>
 </header>
