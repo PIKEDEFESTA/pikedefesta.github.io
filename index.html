@@ -357,7 +357,7 @@ footer a {
         </h2>
 
         <p id="subtitulo-galeria">
-          Escolha uma temática acima para conferir as fotos.
+          Confira de pertinho a magia das nossas decorações!
         </p>
       </div>
 
@@ -383,7 +383,51 @@ footer a {
           Ver outras temáticas
         </button>
       </div>
+<style>
+#galeria-vazia {
+    display: none !important;
+}
 
+.galeria-videos {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+    max-width: 950px;
+    margin: 30px auto;
+}
+
+.galeria-videos video {
+    width: 100%;
+    aspect-ratio: 9 / 16;
+    object-fit: cover;
+    border-radius: 20px;
+    background: #ffffff;
+    box-shadow: 0 5px 20px #a5488825;
+}
+
+@media (max-width: 600px) {
+    .galeria-videos {
+        grid-template-columns: 1fr;
+        max-width: 300px;
+    }
+}
+</style>
+
+<div class="galeria-videos">
+
+    <video autoplay muted loop playsinline controls>
+        <source src="decoracao1.mp4" type="video/mp4">
+    </video>
+
+    <video autoplay muted loop playsinline controls>
+        <source src="decoracao2.mp4" type="video/mp4">
+    </video>
+
+    <video autoplay muted loop playsinline controls>
+        <source src="decoracao3.mp4" type="video/mp4">
+    </video>
+
+</div>
     </div>
   </section>
 
