@@ -818,7 +818,132 @@ document.getElementById("formulario").addEventListener(
 );
 
 </script>
+<script>
+(async function () {
 
+    const paginas = [
+        "infantil.html"
+    ];
+
+    const produtos = [];
+
+    const campo = document.getElementById("busca-temas");
+    const secao = document.getElementById("resultados-busca");
+    const lista = document.getElementById("lista-resultados");
+
+    function normalizar(texto) {
+        return texto.toLowerCase()
+            .normalize("NFD")
+            .replace(/[\u0300-\u036f]/g, "");
+    }
+
+    function pesquisar() {
+
+        const busca = normalizar(campo.value.trim());
+
+        lista.replaceChildren();
+
+        if (!busca) {
+            secao.style.display = "none";
+            return;
+        }
+
+        secao.style.display = "block";
+
+        const encontrados = produtos.filter(produto =>
+            normalizar(produto.texto).includes(busca)
+        );
+
+        if (!encontrados.length) {
+            lista.textContent =
+                "Nenhuma decoração encontrada para esse tema.";
+            return;
+        }
+
+        encontrados.forEach(produto => {
+
+            const card = document.createElement("div");
+
+            card.style.cssText = `
+                background:white;
+                padding:15px;
+                border-radius:20px;
+                box-shadow:0 5px 20px #a5488820;
+            `;
+
+            const imagem = document.createElement("img");
+            imagem.src = produto.foto;
+            imagem.alt = produto.nome;
+            imagem.style.cssText = `
+                width:100%;
+                aspect-ratio:3/4;
+                object-fit:contain;
+                border-radius:15px;
+            `;
+
+            const titulo = document.createElement("h3");
+            titulo.textContent = produto.nome;
+
+            const tipo = document.createElement("p");
+            tipo.textContent = produto.tipo;
+
+            const link = document.createElement("a");
+            link.href = produto.pagina;
+            link.className = "botao";
+            link.textContent = "Conferir decoração";
+
+            card.append(imagem, titulo, tipo, link);
+            lista.appendChild(card);
+        });
+    }
+
+    campo.addEventListener("input", pesquisar);
+
+    for (const pagina of paginas) {
+
+        try {
+
+            const resposta = await fetch(pagina);
+
+            if (!resposta.ok) continue;
+
+            const html = await resposta.text();
+
+            const documento = new DOMParser()
+                .parseFromString(html, "text/html");
+
+            documento.querySelectorAll(".tema")
+                .forEach(item => {
+
+                    const foto = item.querySelector("img");
+                    const nome = item.querySelector("h2");
+                    const tipo = item.querySelector("p");
+
+                    if (foto && nome) {
+
+                        produtos.push({
+                            nome: nome.textContent,
+                            foto: new URL(
+                                foto.getAttribute("src"),
+                                resposta.url
+                            ).href,
+                            tipo: tipo ? tipo.textContent : "",
+                            texto: item.textContent,
+                            pagina: pagina
+                        });
+
+                    }
+                });
+
+        } catch (erro) {
+            console.error(erro);
+        }
+    }
+
+    pesquisar();
+
+})();
+</script>
 </body>
 </html>
 
