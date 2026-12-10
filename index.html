@@ -829,13 +829,19 @@ pacotes.forEach(p => {
 
   
 botao.addEventListener("click", () => {
-  if (p.nome === "Festa infantil") {
-    window.location.href = "infantil.html";
-  } else if (p.nome === "Kit pegue e monte") {
-    window.location.href = "pegueemonte.html";
-  } else {
-    mostrarGaleria(p);
-  }
+    if (p.nome === "Festa infantil" || p.nome === "Decorações completas") {
+        window.location.href = "infantil.html";
+    } else if (p.nome === "Kit pegue e monte") {
+        window.location.href = "pegueemonte.html";
+    } else if (p.nome === "Bolos fake") {
+        window.location.href = "bolofake.html";
+    } else if (p.nome === "Bandejas e suportes") {
+        window.location.href = "bandejas.html";
+    } else if (p.nome === "Bubbles personalizados") {
+        window.location.href = "bubbles.html";
+    } else {
+        mostrarGaleria(p);
+    }
 });
 
 
